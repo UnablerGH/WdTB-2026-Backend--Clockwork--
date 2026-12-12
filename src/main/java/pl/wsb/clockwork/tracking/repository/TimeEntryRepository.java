@@ -1,6 +1,7 @@
 package pl.wsb.clockwork.tracking.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import pl.wsb.clockwork.tracking.entity.TimeEntry;
 import pl.wsb.clockwork.tracking.entity.TimeEntryStatus;
 
@@ -17,4 +18,13 @@ public interface TimeEntryRepository extends JpaRepository<TimeEntry, Long> {
 
     /** Wpisy czasu danej osoby o wybranym statusie, np. do zatwierdzenia. */
     List<TimeEntry> findByUserAccount_EmailAndStatus(String email, TimeEntryStatus status);
+
+    /** P3: dla każdego projektu nazwa, liczba wpisów i łączna liczba minut, od największej liczby minut. */
+    @Query("""
+            select p.name as projectName, count(e) as entries, sum(e.durationMinutes) as totalMinutes
+            from TimeEntry e join e.project p
+            group by p.name
+            order by sum(e.durationMinutes) desc
+            """)
+    List<ProjectTimeSummary> timePerProject();
 }
