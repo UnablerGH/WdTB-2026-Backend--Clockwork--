@@ -20,6 +20,11 @@ public class ApiErrors {
     }
 
     // ---- osoba 1 · reguła biznesowa przy dodawaniu wpisu (409) ----
+    /** Dopisanie czasu do projektu w archiwum: 409. */
+    @ExceptionHandler(ProjectArchivedException.class)
+    public ProblemDetail projectArchived(ProjectArchivedException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
+    }
 
     // ---- osoba 3 · reguła biznesowa przy zmianie statusu (409) ----
 

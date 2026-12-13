@@ -23,24 +23,27 @@ public class TimeEntryController {
     }
 
     // ---- osoba 1 · lista wpisów (GET) ----
+    /** GET /api/time-entries: lista wszystkich wpisów czasu. */
+    @GetMapping
+    public List<TimeEntryResponseDTO> all() {
+        return service.all();
+    }
 
     // ---- osoba 2 · jeden wpis (GET /{id}) ----
-    /** GET /api/time-entries/{id}: jeden wpis czasu. */
-    @GetMapping("/{id}")
-    public TimeEntryResponseDTO byId(@PathVariable Long id) {
-        return service.byId(id);
-    }
 
     // ---- osoba 3 · wyszukiwanie po statusie (GET /search) ----
 
     // ---- osoba 1 · dodawanie wpisu (POST) ----
+    /** POST /api/time-entries: dodanie wpisu; złe dane 400, sukces 201 z adresem nowego wpisu. */
+    @PostMapping
+    public ResponseEntity<TimeEntryResponseDTO> add(@Valid @RequestBody NewTimeEntryRequestDTO request) {
+        TimeEntryResponseDTO saved = service.add(request);
+        URI location = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}").buildAndExpand(saved.getId()).toUri();
+        return ResponseEntity.created(location).body(saved);
+    }
 
     // ---- osoba 2 · raport P3 (GET /report) ----
-    /** GET /api/time-entries/report: raport P3, czas pracy zarejestrowany przy każdym projekcie. */
-    @GetMapping("/report")
-    public List<ProjectTimeSummaryDTO> timePerProject() {
-        return service.timePerProject();
-    }
 
     // ---- osoba 3 · zmiana statusu (PATCH /{id}/status) ----
 
