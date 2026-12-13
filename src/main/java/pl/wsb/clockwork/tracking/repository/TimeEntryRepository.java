@@ -19,6 +19,9 @@ public interface TimeEntryRepository extends JpaRepository<TimeEntry, Long> {
     /** Wpisy czasu danej osoby o wybranym statusie, np. do zatwierdzenia. */
     List<TimeEntry> findByUserAccount_EmailAndStatus(String email, TimeEntryStatus status);
 
+    /** Wpisy o wybranym statusie (np. do zatwierdzenia albo do faktury), od najstarszej daty pracy. */
+    List<TimeEntry> findByStatusOrderByWorkDateAsc(TimeEntryStatus status);
+
     /** P3: dla każdego projektu nazwa, liczba wpisów i łączna liczba minut, od największej liczby minut. */
     @Query("""
             select p.name as projectName, count(e) as entries, sum(e.durationMinutes) as totalMinutes
