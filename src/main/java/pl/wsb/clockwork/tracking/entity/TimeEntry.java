@@ -47,4 +47,15 @@ public class TimeEntry {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_account_id", nullable = false)
     private UserAccount userAccount;
+
+    /** Nowy wpis czasu: status DRAFT, do rozliczenia jak podano. */
+    public TimeEntry(String taskDescription, LocalDate workDate, Integer durationMinutes, boolean billable,
+                     Project project, UserAccount userAccount) {
+        this.taskDescription = taskDescription;
+        this.workDate = workDate;
+        this.durationMinutes = durationMinutes;
+        this.billable = billable;
+        this.project = project;
+        this.userAccount = userAccount;
+    }
 }

@@ -34,6 +34,14 @@ public class TimeEntryController {
     // ---- osoba 3 · wyszukiwanie po statusie (GET /search) ----
 
     // ---- osoba 1 · dodawanie wpisu (POST) ----
+    /** POST /api/time-entries: dodanie wpisu; złe dane 400, sukces 201 z adresem nowego wpisu. */
+    @PostMapping
+    public ResponseEntity<TimeEntryResponseDTO> add(@Valid @RequestBody NewTimeEntryRequestDTO request) {
+        TimeEntryResponseDTO saved = service.add(request);
+        URI location = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}").buildAndExpand(saved.getId()).toUri();
+        return ResponseEntity.created(location).body(saved);
+    }
 
     // ---- osoba 2 · raport P3 (GET /report) ----
 
