@@ -27,6 +27,11 @@ public class TimeEntryController {
     // ---- osoba 2 · jeden wpis (GET /{id}) ----
 
     // ---- osoba 3 · wyszukiwanie po statusie (GET /search) ----
+    /** GET /api/time-entries/search?status=APPROVED: wpisy o podanym statusie. */
+    @GetMapping("/search")
+    public List<TimeEntryResponseDTO> search(@RequestParam TimeEntryStatus status) {
+        return service.byStatus(status);
+    }
 
     // ---- osoba 1 · dodawanie wpisu (POST) ----
 

@@ -32,6 +32,10 @@ public class TimeEntryService {
     // ---- osoba 2 · jeden wpis (GET /{id}) ----
 
     // ---- osoba 3 · wyszukiwanie po statusie (GET /search) ----
+    /** Wpisy o podanym statusie, od najstarszej daty pracy. */
+    public List<TimeEntryResponseDTO> byStatus(TimeEntryStatus status) {
+        return timeEntries.findByStatusOrderByWorkDateAsc(status).stream().map(TimeEntryResponseDTO::from).toList();
+    }
 
     // ---- osoba 1 · dodawanie wpisu (POST) ----
 
