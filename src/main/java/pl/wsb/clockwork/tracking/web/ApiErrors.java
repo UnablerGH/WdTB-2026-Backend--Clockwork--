@@ -20,12 +20,12 @@ public class ApiErrors {
     }
 
     // ---- osoba 1 · reguła biznesowa przy dodawaniu wpisu (409) ----
-
-    // ---- osoba 3 · reguła biznesowa przy zmianie statusu (409) ----
-    /** Niedozwolona zmiana statusu wpisu (cofnięcie albo przeskok etapu): 409. */
-    @ExceptionHandler(StatusChangeNotAllowedException.class)
-    public ProblemDetail statusChangeNotAllowed(StatusChangeNotAllowedException e) {
+    /** Dopisanie czasu do projektu w archiwum: 409. */
+    @ExceptionHandler(ProjectArchivedException.class)
+    public ProblemDetail projectArchived(ProjectArchivedException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
     }
+
+    // ---- osoba 3 · reguła biznesowa przy zmianie statusu (409) ----
 
 }
