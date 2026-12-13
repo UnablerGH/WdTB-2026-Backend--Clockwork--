@@ -36,6 +36,11 @@ public class TimeEntryController {
     // ---- osoba 1 · dodawanie wpisu (POST) ----
 
     // ---- osoba 2 · raport P3 (GET /report) ----
+    /** GET /api/time-entries/report: raport P3, czas pracy zarejestrowany przy każdym projekcie. */
+    @GetMapping("/report")
+    public List<ProjectTimeSummaryDTO> timePerProject() {
+        return service.timePerProject();
+    }
 
     // ---- osoba 3 · zmiana statusu (PATCH /{id}/status) ----
 

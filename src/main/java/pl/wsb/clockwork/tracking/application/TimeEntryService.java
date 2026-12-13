@@ -40,6 +40,10 @@ public class TimeEntryService {
     // ---- osoba 1 · dodawanie wpisu (POST) ----
 
     // ---- osoba 2 · raport P3 (GET /report) ----
+    /** Raport P3: czas pracy na projekt (GROUP BY w repozytorium), od największej liczby minut. */
+    public List<ProjectTimeSummaryDTO> timePerProject() {
+        return timeEntries.timePerProject().stream().map(ProjectTimeSummaryDTO::from).toList();
+    }
 
     // ---- osoba 3 · zmiana statusu (PATCH /{id}/status) ----
 
