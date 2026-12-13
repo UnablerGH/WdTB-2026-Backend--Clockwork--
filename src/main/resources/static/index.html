@@ -61,6 +61,12 @@
         wpis czasu → projekt i autor, zespół projektu przez encję łączącą <code>project_member</code> (wiele-do-wielu),
         profil freelancera powiązany z kontem (<code>@OneToOne</code>); repozytorium <code>TimeEntryRepository</code>
         z zapytaniami przez relacje; schemat bazy w <code>SCHEMAT.md</code></li>
+      <li><b>LAB 04:</b> repozytoria i pytania inwestora: P1 projekty klienta po NIP, P2 projekty z wpisami czasu w okresie,
+        P3 zestawienie czasu pracy na projekt (<code>GROUP BY</code>, projekcja <code>ProjectTimeSummary</code>)</li>
+      <li><b>LAB 05:</b> REST API wpisów czasu <code>/api/time-entries</code>: serwis <code>TimeEntryService</code>,
+        kontroler <code>TimeEntryController</code>, DTO zamiast encji; lista, jeden wpis, wyszukiwanie po statusie,
+        dodawanie (<code>POST</code> z walidacją, 201), raport P3 (<code>/report</code>), zmiana statusu (<code>PATCH /{id}/status</code>);
+        wspólna obsługa błędów <code>ApiErrors</code> (<code>@RestControllerAdvice</code>, <code>ProblemDetail</code>: 404 i 409)</li>
     </ul>
   </section>
 
