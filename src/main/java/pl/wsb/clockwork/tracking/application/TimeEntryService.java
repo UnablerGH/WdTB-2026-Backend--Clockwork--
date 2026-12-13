@@ -30,6 +30,10 @@ public class TimeEntryService {
     // ---- osoba 1 · lista wpisów (GET) ----
 
     // ---- osoba 2 · jeden wpis (GET /{id}) ----
+    /** Jeden wpis czasu; brak wpisu daje 404. */
+    public TimeEntryResponseDTO byId(Long id) {
+        return TimeEntryResponseDTO.from(find(id));
+    }
 
     // ---- osoba 3 · wyszukiwanie po statusie (GET /search) ----
 

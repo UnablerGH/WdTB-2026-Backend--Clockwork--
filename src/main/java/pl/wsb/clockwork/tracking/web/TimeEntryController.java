@@ -25,6 +25,11 @@ public class TimeEntryController {
     // ---- osoba 1 · lista wpisów (GET) ----
 
     // ---- osoba 2 · jeden wpis (GET /{id}) ----
+    /** GET /api/time-entries/{id}: jeden wpis czasu. */
+    @GetMapping("/{id}")
+    public TimeEntryResponseDTO byId(@PathVariable Long id) {
+        return service.byId(id);
+    }
 
     // ---- osoba 3 · wyszukiwanie po statusie (GET /search) ----
 
