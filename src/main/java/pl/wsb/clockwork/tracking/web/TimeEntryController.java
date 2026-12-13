@@ -38,5 +38,11 @@ public class TimeEntryController {
     // ---- osoba 2 · raport P3 (GET /report) ----
 
     // ---- osoba 3 · zmiana statusu (PATCH /{id}/status) ----
+    /** PATCH /api/time-entries/{id}/status: zmiana statusu wpisu, np. {"status": "SUBMITTED"}. */
+    @PatchMapping("/{id}/status")
+    public TimeEntryResponseDTO changeStatus(@PathVariable Long id,
+                                             @Valid @RequestBody TimeEntryStatusChangeRequestDTO request) {
+        return service.changeStatus(id, request);
+    }
 
 }

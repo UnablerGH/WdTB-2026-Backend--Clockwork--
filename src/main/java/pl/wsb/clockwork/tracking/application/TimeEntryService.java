@@ -42,5 +42,17 @@ public class TimeEntryService {
     // ---- osoba 2 · raport P3 (GET /report) ----
 
     // ---- osoba 3 · zmiana statusu (PATCH /{id}/status) ----
+    /** Zmiana statusu wpisu o jeden etap do przodu; brak wpisu 404, inna zmiana 409. */
+    @Transactional
+    public TimeEntryResponseDTO changeStatus(Long id, TimeEntryStatusChangeRequestDTO request) {
+        TimeEntry entry = find(id);
+        TimeEntryStatus current = entry.getStatus();
+        TimeEntryStatus target = request.getStatus();
+        if (target.ordinal() != current.ordinal() + 1) {
+            throw new StatusChangeNotAllowedException(id, current, target);
+        }
+        entry.setStatus(target);
+        return TimeEntryResponseDTO.from(entry);
+    }
 
 }
