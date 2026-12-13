@@ -23,6 +23,11 @@ public class TimeEntryController {
     }
 
     // ---- osoba 1 · lista wpisów (GET) ----
+    /** GET /api/time-entries: lista wszystkich wpisów czasu. */
+    @GetMapping
+    public List<TimeEntryResponseDTO> all() {
+        return service.all();
+    }
 
     // ---- osoba 2 · jeden wpis (GET /{id}) ----
 

@@ -28,6 +28,13 @@ public class TimeEntryService {
     }
 
     // ---- osoba 1 · lista wpisów (GET) ----
+    /** Wszystkie wpisy czasu, od najnowszej daty pracy. */
+    public List<TimeEntryResponseDTO> all() {
+        return timeEntries.findAll().stream()
+                .map(TimeEntryResponseDTO::from)
+                .sorted((a, b) -> b.getWorkDate().compareTo(a.getWorkDate()))
+                .toList();
+    }
 
     // ---- osoba 2 · jeden wpis (GET /{id}) ----
 
