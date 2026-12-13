@@ -27,5 +27,10 @@ public class ApiErrors {
     }
 
     // ---- osoba 3 · reguła biznesowa przy zmianie statusu (409) ----
+    /** Niedozwolona zmiana statusu wpisu (cofnięcie albo przeskok etapu): 409. */
+    @ExceptionHandler(StatusChangeNotAllowedException.class)
+    public ProblemDetail statusChangeNotAllowed(StatusChangeNotAllowedException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
+    }
 
 }
